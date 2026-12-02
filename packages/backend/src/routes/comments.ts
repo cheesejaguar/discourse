@@ -87,7 +87,7 @@ router.get(
   optionalAuth,
   validateQuery(listCommentsQuerySchema),
   async (req: AuthenticatedRequest, res: Response) => {
-    const { page, limit, sort, parentId } = req.query as {
+    const { page, limit, sort, parentId } = req.query as unknown as {
       page: number;
       limit: number;
       sort: CommentSortOption;
@@ -512,7 +512,7 @@ router.get(
   validateQuery(listCommentsQuerySchema),
   async (req: AuthenticatedRequest, res: Response) => {
     const { commentId } = req.params;
-    const { page, limit, sort } = req.query as {
+    const { page, limit, sort } = req.query as unknown as {
       page: number;
       limit: number;
       sort: CommentSortOption;

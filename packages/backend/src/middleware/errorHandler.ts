@@ -73,7 +73,7 @@ export function errorHandler(
 
   // Handle Prisma errors
   if (err.constructor.name === 'PrismaClientKnownRequestError') {
-    const prismaError = err as { code: string; meta?: Record<string, unknown> };
+    const prismaError = err as Error & { code: string; meta?: Record<string, unknown> };
 
     if (prismaError.code === 'P2002') {
       res.status(409).json({

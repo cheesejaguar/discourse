@@ -85,7 +85,7 @@ router.get(
   validateQuery(userCommentsQuerySchema),
   async (req: AuthenticatedRequest, res: Response) => {
     const { userId } = req.params;
-    const { page, limit, sort } = req.query as {
+    const { page, limit, sort } = req.query as unknown as {
       page: number;
       limit: number;
       sort: 'new' | 'top';

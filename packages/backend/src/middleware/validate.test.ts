@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { Request, Response } from 'express';
+import { type NextFunction, Request, Response } from 'express';
 import { z } from 'zod';
 import { validate, validateBody, validateQuery, validateParams } from './validate.js';
 import { ERROR_CODES } from '@hvnp/shared';
@@ -7,7 +7,7 @@ import { ERROR_CODES } from '@hvnp/shared';
 describe('Validation Middleware', () => {
   let mockReq: Partial<Request>;
   let mockRes: Partial<Response>;
-  let mockNext: ReturnType<typeof vi.fn>;
+  let mockNext: NextFunction;
 
   beforeEach(() => {
     mockReq = {
@@ -19,7 +19,7 @@ describe('Validation Middleware', () => {
       status: vi.fn().mockReturnThis(),
       json: vi.fn().mockReturnThis(),
     };
-    mockNext = vi.fn();
+    mockNext = vi.fn<(error?: unknown) => void>();
   });
 
   describe('validate', () => {
@@ -192,7 +192,7 @@ describe('Validation Middleware', () => {
         error: {
           code: ERROR_CODES.VALIDATION_ERROR,
           message: 'Validation failed',
-          details: { errors: [{ field: 'id', message: 'Invalid uuid' }] },
+          details: { errors: [{ field: 'id', message: 'Invalid UUID' }] },
         },
       });
       expect(mockNext).not.toHaveBeenCalled();
