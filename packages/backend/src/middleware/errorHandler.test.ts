@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterAll } from 'vitest';
-import { Request, Response } from 'express';
+import { type NextFunction, Request, Response } from 'express';
 import {
   AppError,
   NotFoundError,
@@ -108,7 +108,7 @@ describe('Error Classes', () => {
 describe('errorHandler middleware', () => {
   let mockReq: Partial<Request>;
   let mockRes: Partial<Response>;
-  let mockNext: ReturnType<typeof vi.fn>;
+  let mockNext: NextFunction;
 
   beforeEach(() => {
     mockReq = {};
@@ -116,7 +116,7 @@ describe('errorHandler middleware', () => {
       status: vi.fn().mockReturnThis(),
       json: vi.fn().mockReturnThis(),
     };
-    mockNext = vi.fn();
+    mockNext = vi.fn<(error?: unknown) => void>();
     vi.spyOn(console, 'error').mockImplementation(() => {});
   });
 

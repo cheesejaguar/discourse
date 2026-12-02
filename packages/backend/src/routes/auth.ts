@@ -1,7 +1,7 @@
 import { Router, Request, Response } from 'express';
-import jwt from 'jsonwebtoken';
+import jwt, { type SignOptions } from 'jsonwebtoken';
 import { z } from 'zod';
-import { v4 as uuidv4 } from 'uuid';
+import { randomUUID } from 'node:crypto';
 import { prisma } from '../db/client.js';
 import { config } from '../config/index.js';
 import { alienAuthService, AlienAuthService } from '../services/alienAuth.js';
@@ -97,7 +97,7 @@ router.post(
     }
 
     // Create session
-    const sessionId = uuidv4();
+    const sessionId = randomUUID();
     const expiresAt = new Date(Date.now() + SESSION_DURATION_HOURS * 60 * 60 * 1000);
 
     const token = jwt.sign(
@@ -107,7 +107,7 @@ router.post(
         alienId: user.alienId,
       },
       config.jwt.secret,
-      { expiresIn: config.jwt.expiresIn }
+      { expiresIn: config.jwt.expiresIn as SignOptions['expiresIn'] }
     );
 
     await prisma.session.create({
@@ -183,7 +183,7 @@ router.post('/dev-login', authLimiter, async (req: Request, res: Response) => {
   }
 
   // Create session
-  const sessionId = uuidv4();
+  const sessionId = randomUUID();
   const expiresAt = new Date(Date.now() + SESSION_DURATION_HOURS * 60 * 60 * 1000);
 
   const token = jwt.sign(
@@ -193,7 +193,7 @@ router.post('/dev-login', authLimiter, async (req: Request, res: Response) => {
       alienId: user.alienId,
     },
     config.jwt.secret,
-    { expiresIn: config.jwt.expiresIn }
+    { expiresIn: config.jwt.expiresIn as SignOptions['expiresIn'] }
   );
 
   await prisma.session.create({

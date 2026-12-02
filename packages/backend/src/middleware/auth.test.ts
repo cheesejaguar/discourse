@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterAll } from 'vitest';
-import { Response } from 'express';
+import { type NextFunction, Response } from 'express';
 import jwt from 'jsonwebtoken';
 import { ERROR_CODES } from '@hvnp/shared';
 import { config } from '../config/index.js';
@@ -31,7 +31,7 @@ async function createSession(
 describe('Auth Middleware', () => {
   let mockReq: Partial<AuthenticatedRequest>;
   let mockRes: Partial<Response>;
-  let mockNext: ReturnType<typeof vi.fn>;
+  let mockNext: NextFunction;
 
   beforeEach(async () => {
     await resetDatabase();
@@ -42,7 +42,7 @@ describe('Auth Middleware', () => {
       status: vi.fn().mockReturnThis(),
       json: vi.fn().mockReturnThis(),
     };
-    mockNext = vi.fn();
+    mockNext = vi.fn<(error?: unknown) => void>();
   });
 
   afterAll(async () => {

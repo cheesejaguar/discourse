@@ -57,7 +57,7 @@ router.get(
   '/',
   validateQuery(listEventsQuerySchema),
   async (req: Request, res: Response) => {
-    const { page, limit, category, trending, search } = req.query as {
+    const { page, limit, category, trending, search } = req.query as unknown as {
       page: number;
       limit: number;
       category?: PrismaNewsCategory;
